@@ -1,0 +1,13 @@
+
+resources:
+  jobs:
+    bookings_bronze:
+      name: bookings_bronze_ingestion
+
+      tasks:
+        - task_key: ingest_bookings
+          notebook_task:
+            notebook_path: ../src/my_databrx_prjct/ingestion/bookings_bronze.py
+            base_parameters:
+              catalog: ${var.catalog}
+              bronze_schema: ${var.bronze_schema}
