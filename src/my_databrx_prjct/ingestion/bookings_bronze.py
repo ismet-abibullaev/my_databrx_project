@@ -8,8 +8,8 @@ from pyspark.sql.types import (
     StructType,
 )
 
-catalog = dbutils.widgets.get("catalog")
-bronze_schema = dbutils.widgets.get("bronze_schema")
+catalog = dbutils.widgets.get("catalog")  # noqa: F821
+bronze_schema = dbutils.widgets.get("bronze_schema")  # noqa: F821
 
 table_name = f"{catalog}.{bronze_schema}.bookings_bronze"
 
@@ -293,7 +293,7 @@ raw_data = [
 ]
 
 # Create raw DataFrame
-raw_df = spark.createDataFrame(raw_data, schema)
+raw_df = spark.createDataFrame(raw_data, schema)  # noqa: F821
 
 print(f"Raw records: {raw_df.count()}")
 
@@ -301,7 +301,7 @@ print(f"Raw records: {raw_df.count()}")
 raw_df.write.mode("overwrite").saveAsTable(table_name)
 
 # Verify Bronze table
-bronze_df = spark.table(table_name)
+bronze_df = spark.table(table_name)  # noqa: F821
 
 raw_count = raw_df.count()
 bronze_count = bronze_df.count()
