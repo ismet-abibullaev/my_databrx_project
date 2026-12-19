@@ -36,6 +36,12 @@ jobs:
       - name: Check Python formatting
         run: uv run ruff format --check src tests
 
+      - name: Run unit tests
+        run: uv run pytest -v
+
+      - name: Build Python wheel
+        run: uv build --wheel
+
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v3
 
