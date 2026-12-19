@@ -4,10 +4,18 @@ resources:
     bookings_bronze:
       name: bookings_bronze_ingestion
 
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "6"
+            dependencies:
+              - ../dist/*.whl
+
       tasks:
         - task_key: ingest_bookings
+          environment_key: default
           notebook_task:
-            notebook_path: ../src/my_databrx_prjct/ingestion/bookings_bronze.py
+            notebook_path: ../src/my_databrx_prjct/ingestion/bronze/bookings_bronze.py
             base_parameters:
               catalog: ${var.catalog}
               bronze_schema: ${var.bronze_schema}

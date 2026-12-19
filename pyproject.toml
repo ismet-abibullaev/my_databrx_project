@@ -27,3 +27,6 @@ testpaths = ["tests"]
 markers = [
     "integration: tests requiring Databricks Workspace access",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/my_databrx_prjct"]
