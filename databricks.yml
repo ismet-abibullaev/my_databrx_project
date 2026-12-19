@@ -6,6 +6,12 @@ bundle:
 include:
   - resources/**.yml
 
+artifacts:
+  default:
+    type: whl
+    build: uv build --wheel
+    path: .
+
 variables:
 
   warehouse_id:
